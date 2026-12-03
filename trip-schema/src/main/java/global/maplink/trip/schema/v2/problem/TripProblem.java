@@ -45,6 +45,7 @@ public class TripProblem implements Validable {
     protected final PlaceRouteRequest place;
     protected final TurnByTurnRequest turnByTurn;
     protected final VehicleType vehicleType;
+    protected final Boolean includeEstimatedDistance;
 
     public TripProblem(
             List<SitePoint> points,
@@ -61,6 +62,27 @@ public class TripProblem implements Validable {
             TurnByTurnRequest turnByTurn,
             VehicleType vehicleType
     ) {
+        this(points, calculationMode, speedPreferences, restrictionZones, avoidanceTypes, avoidanceBehavior,
+                toll, crossedBorders, freight, emission, place, turnByTurn, vehicleType, null);
+    }
+
+    @SuppressWarnings("java:S107")
+    public TripProblem(
+            List<SitePoint> points,
+            CalculationMode calculationMode,
+            List<SpeedPreference> speedPreferences,
+            Set<String> restrictionZones,
+            Set<AvoidanceType> avoidanceTypes,
+            AvoidanceBehavior avoidanceBehavior,
+            TollRequest toll,
+            CrossedBordersRequest crossedBorders,
+            FreightCalculationRequest freight,
+            EmissionRequest emission,
+            PlaceRouteRequest place,
+            TurnByTurnRequest turnByTurn,
+            VehicleType vehicleType,
+            Boolean includeEstimatedDistance
+    ) {
         this.points = points;
         this.calculationMode = ofNullable(calculationMode).orElse(THE_FASTEST);
         this.speedPreferences = ofNullable(speedPreferences).orElse(emptyList());
@@ -74,6 +96,7 @@ public class TripProblem implements Validable {
         this.place = place;
         this.turnByTurn = turnByTurn;
         this.vehicleType = vehicleType;
+        this.includeEstimatedDistance = includeEstimatedDistance;
     }
 
     public TripProblem() {
@@ -90,6 +113,11 @@ public class TripProblem implements Validable {
         this.place = null;
         this.turnByTurn = null;
         this.vehicleType = TRUCK_WITH_TWO_DOUBLE_AXLES;
+        this.includeEstimatedDistance = null;
+    }
+
+    public boolean shouldIncludeEstimatedDistance() {
+        return Boolean.TRUE.equals(includeEstimatedDistance);
     }
 
     @Override

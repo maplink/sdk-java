@@ -14,7 +14,7 @@ import java.util.List;
 import static lombok.AccessLevel.PRIVATE;
 
 @Data
-@Builder
+@Builder(toBuilder = true)
 @RequiredArgsConstructor
 @NoArgsConstructor(force = true, access = PRIVATE)
 public class SolutionLeg {
@@ -28,5 +28,10 @@ public class SolutionLeg {
     private final LegResult tollCalculation;
     private final String arrivalSiteId;
     private final String departureSiteId;
+    private final Long roadDistance;
+    private final Long startEstimatedDistance;
+    private final Long endEstimatedDistance;
+    private final MaplinkPoints startEstimatedPolyline;
+    private final MaplinkPoints endEstimatedPolyline;
 
 }

@@ -96,5 +96,10 @@
     "legTotalCost": 209.5
   },
   "arrivalSiteId": "arrivalTest",
-  "departureSiteId": "departureTest"
+  "departureSiteId": "departureTest",
+  "roadDistance": 980,
+  "startEstimatedDistance": 8,
+  "endEstimatedDistance": 12,
+  "startEstimatedPolyline": "pzynCrmw{GdAj@",
+  "endEstimatedPolyline": "noznC~gx{GfEfE"
 }

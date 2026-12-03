@@ -1,6 +1,7 @@
 package global.maplink.trip.schema.v2.solution;
 
 import global.maplink.domain.MaplinkPoint;
+import global.maplink.domain.MaplinkPoints;
 import global.maplink.geocode.schema.Address;
 import global.maplink.json.JsonMapper;
 import global.maplink.place.schema.Category;
@@ -145,5 +146,13 @@ public class SolutionLegTest {
 
         assertEquals("arrivalTest", solutionLeg.getArrivalSiteId());
         assertEquals("departureTest", solutionLeg.getDepartureSiteId());
+
+        assertEquals(980L, solutionLeg.getRoadDistance());
+        assertEquals(8L, solutionLeg.getStartEstimatedDistance());
+        assertEquals(12L, solutionLeg.getEndEstimatedDistance());
+        assertThat(solutionLeg.getStartEstimatedPolyline())
+                .isEqualTo(MaplinkPoints.from(-23.56665, -46.65578, -23.567, -46.656));
+        assertThat(solutionLeg.getEndEstimatedPolyline())
+                .isEqualTo(MaplinkPoints.from(-23.57, -46.66, -23.571, -46.661));
     }
 }
