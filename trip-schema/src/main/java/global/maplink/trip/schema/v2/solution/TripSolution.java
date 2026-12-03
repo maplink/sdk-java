@@ -14,7 +14,7 @@ import static lombok.AccessLevel.PRIVATE;
 
 
 @Data
-@Builder
+@Builder(toBuilder = true)
 @RequiredArgsConstructor
 @NoArgsConstructor(force = true, access = PRIVATE)
 public class TripSolution {

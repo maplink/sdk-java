@@ -47,10 +47,11 @@ public class TripCalculateRequest extends TripProblem implements MapLinkServiceR
             PlaceRouteRequest place,
             TurnByTurnRequest turnByTurn,
             VehicleType vehicleType,
-            OffsetDateTime expireIn
+            OffsetDateTime expireIn,
+            Boolean includeEstimatedDistance
     ) {
         super(points, calculationMode, speedPreferences, restrictionZones, avoidanceTypes, avoidanceBehavior,
-                toll, crossedBorders, freight, emission, place, turnByTurn, vehicleType);
+                toll, crossedBorders, freight, emission, place, turnByTurn, vehicleType, includeEstimatedDistance);
         this.expireIn = expireIn;
     }
 

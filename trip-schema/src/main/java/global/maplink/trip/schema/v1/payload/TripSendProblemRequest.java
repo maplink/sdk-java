@@ -57,9 +57,10 @@ public class TripSendProblemRequest extends TripProblem implements MapLinkServic
             String profileName,
             @Singular List<SpeedPreference> speedPreferences,
             VehicleSpecification vehicleSpecification,
-            Callback callback
+            Callback callback,
+            Boolean includeEstimatedDistance
     ) {
-        super(points, calculationMode, speedPreferences, restrictionZones, avoidanceTypes, avoidanceBehavior, toll, crossedBorders, freight, emission, place, turnByTurn, vehicleType);
+        super(points, calculationMode, speedPreferences, restrictionZones, avoidanceTypes, avoidanceBehavior, toll, crossedBorders, freight, emission, place, turnByTurn, vehicleType, includeEstimatedDistance);
         this.clientId = clientId;
         this.profileName = profileName;
         this.vehicleSpecification = vehicleSpecification;
