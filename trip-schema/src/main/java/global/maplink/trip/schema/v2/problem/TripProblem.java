@@ -66,6 +66,7 @@ public class TripProblem implements Validable {
                 toll, crossedBorders, freight, emission, place, turnByTurn, vehicleType, null);
     }
 
+    @SuppressWarnings("java:S107")
     public TripProblem(
             List<SitePoint> points,
             CalculationMode calculationMode,
